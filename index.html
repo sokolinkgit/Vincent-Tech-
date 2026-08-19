@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vincent Tech — Tech Gadgets at the Best Prices in Kenya</title>
+  <meta name="description" content="Shop genuine laptops, phones, audio, wearables and more at Vincent Tech. Prices in KSh, 2-year warranty, nationwide delivery & Lipa na M-Pesa.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Vincent Tech home">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">Vincent<span class="grad">Tech</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#about" class="nav-link">Why Us</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <button class="nav-close" id="navClose" aria-label="Close menu">✕</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="Search gadgets..." aria-label="Search products">
+        </div>
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="hero-badge">🇰🇪 100% Genuine · Nationwide Delivery</span>
+          <h1>Latest Tech.<br><span class="grad">Honest Prices.</span><br>In Kenya.</h1>
+          <p>Laptops, phones, audio & more — tested and priced for the Kenyan market. Every gadget carries a 2-year warranty, and you can pay with <strong>Lipa na M-Pesa</strong>.</p>
+          <div class="hero-cta">
+            <a href="#shop" class="btn btn-primary">Shop Now ↓</a>
+            <a href="#about" class="btn btn-ghost">Why Vincent Tech?</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>10,000+</strong><span>Happy customers</span></div>
+            <div class="stat"><strong>2 yrs</strong><span>Warranty</span></div>
+            <div class="stat"><strong>7 days</strong><span>Free returns</span></div>
+            <div class="stat"><strong>24–48h</strong><span>Delivery</span></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="assets/hero.jpg" alt="Latest tech gadgets at Vincent Tech" width="900" height="600">
+          <div class="hero-float-card">
+            <span class="float-emoji">🔥</span>
+            <div><strong>Mid-Year Sale</strong><small>Up to 15% off gadgets</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHOP ============ -->
+    <section class="shop section" id="shop">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Shop <span class="grad">Gadgets</span></h2>
+          <p>Hand-picked, quality-tested and priced in Kenyan Shillings (KSh).</p>
+        </div>
+
+        <div class="shop-toolbar reveal">
+          <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter by category"></div>
+          <div class="shop-controls">
+            <span class="result-count" id="resultCount"></span>
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="name">Name: A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-emoji">🔍</span>
+          <h3>No gadgets found</h3>
+          <p>Try a different search term or category.</p>
+          <button class="btn btn-primary" id="clearFiltersBtn">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY US ============ -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Why <span class="grad">Vincent Tech</span>?</h2>
+          <p>We keep it simple: genuine products, fair prices, and service you can trust.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card reveal">
+            <span class="feature-icon">✅</span>
+            <h3>100% Genuine</h3>
+            <p>Every gadget is sourced from authorized distributors and quality-tested before it reaches you.</p>
+          </div>
+          <div class="feature-card reveal">
+            <span class="feature-icon">🛡️</span>
+            <h3>2-Year Warranty</h3>
+            <p>All products come with a written warranty and free inspection support at our shop.</p>
+          </div>
+          <div class="feature-card reveal">
+            <span class="feature-icon">💚</span>
+            <h3>Lipa na M-Pesa</h3>
+            <p>Pay via M-Pesa, cash on delivery, or card — whatever works best for you.</p>
+          </div>
+          <div class="feature-card reveal">
+            <span class="feature-icon">🚚</span>
+            <h3>Fast Delivery</h3>
+            <p>Same-day delivery within Thika, 24–48 hours to Nairobi and major towns nationwide.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Get in <span class="grad">Touch</span></h2>
+          <p>Visit our shop, call, or message us — we're happy to help you choose.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <span class="feature-icon">📍</span>
+            <h3>Visit Us</h3>
+            <p>Thika Town, along Kenyatta Highway<br>next to the main bus stage</p>
+          </div>
+          <div class="contact-card reveal">
+            <span class="feature-icon">📞</span>
+            <h3>Call / WhatsApp</h3>
+            <p><a href="tel:+254700123456">+254 700 123 456</a><br><a href="tel:+254733987654">+254 733 987 654</a></p>
+          </div>
+          <div class="contact-card reveal">
+            <span class="feature-icon">✉️</span>
+            <h3>Email</h3>
+            <p><a href="mailto:hello@vincenttech.co.ke">hello@vincenttech.co.ke</a><br>Mon–Sat: 8:30 AM – 7:00 PM</p>
+          </div>
+          <div class="contact-card reveal">
+            <span class="feature-icon">💳</span>
+            <h3>Payment Methods</h3>
+            <p>M-Pesa · Cash on Delivery · Visa & Mastercard<br><small>We deliver all over Kenya</small></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#top" class="brand"><span class="brand-icon">⚡</span><span class="brand-name">Vincent<span class="grad">Tech</span></span></a>
+        <p>Your trusted tech gadget store in Thika, Kenya. Genuine gadgets, honest KSh prices, nationwide delivery.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H16l.5-3h-3V4.5c0-.9.3-1.5 1.6-1.5H16.6V.2C16.3.2 15.3 0 14.2 0 11.8 0 10 1.5 10 4.3V6H7v3h3v9h3.5V9Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.2v14.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .9.1V10.4a6 6 0 1 0 5 5.9V8.8a8.6 8.6 0 0 0 5 1.6V7.2a5.5 5.5 0 0 1-5-5.2Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">Why Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Top Categories</h4>
+        <a href="#shop" data-cat-link="Laptops">Laptops</a>
+        <a href="#shop" data-cat-link="Phones">Phones</a>
+        <a href="#shop" data-cat-link="Audio">Audio</a>
+        <a href="#shop" data-cat-link="Wearables">Wearables</a>
+      </div>
+      <div class="footer-col">
+        <h4>Shop Hours</h4>
+        <p>Mon – Fri: 8:30 AM – 7:00 PM<br>Saturday: 9:00 AM – 6:00 PM<br>Sunday: 10:00 AM – 4:00 PM</p>
+        <p class="footer-note">⚡ Prices in KSh · VAT inclusive</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Vincent Tech. All rights reserved. Made with 💙 in Thika, Kenya.</p>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay" id="cartOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h3>Your Cart <span class="cart-head-count" id="cartHeadCount">(0)</span></h3>
+      <button class="icon-btn" id="cartCloseBtn" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty">
+      <span class="empty-emoji">🛒</span>
+      <p>Your cart is empty.<br>Add some gadgets!</p>
+    </div>
+    <div class="cart-foot" id="cartFoot" hidden>
+      <div class="cart-lines">
+        <div class="cart-line"><span>Subtotal</span><span id="cartSubtotal">KSh 0</span></div>
+        <div class="cart-line"><span>Delivery</span><span id="cartDelivery">KSh 250</span></div>
+        <div class="cart-line cart-total"><span>Total</span><span id="cartTotal">KSh 0</span></div>
+      </div>
+      <p class="free-delivery-note" id="freeDeliveryNote">🚚 Free delivery on orders over KSh 50,000</p>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout · Lipa na M-Pesa</button>
+      <p class="checkout-note">Demo checkout — visit our shop or call +254 700 123 456 to order.</p>
+    </div>
+  </aside>
+
+  <!-- ============ PRODUCT MODAL ============ -->
+  <div class="overlay" id="modalOverlay" hidden></div>
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <button class="icon-btn modal-close" id="modalCloseBtn" aria-label="Close details">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+
+  <!-- ============ TOASTS ============ -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
